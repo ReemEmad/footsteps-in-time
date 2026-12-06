@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #05070a;
+  --foreground: #f3eee4;
 }
 
 @theme inline {
@@ -22,5 +22,105 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.narrative-flow {
+  position: relative;
+  z-index: 1;
+}
+
+.opening-scene {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 1.5rem 4rem;
+  text-align: center;
+}
+
+.opening-kicker {
+  margin: 0 0 1.5rem;
+  color: #e8e0d1;
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  line-height: 1.5;
+}
+
+.opening-kicker span {
+  margin-right: 0.65rem;
+  color: #e6bd68;
+  font-size: 0.8rem;
+}
+
+.opening-scene h1 {
+  margin: 0;
+  color: #f5f0e7;
+  font-size: clamp(3.75rem, 9.2vw, 7.25rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  text-shadow: 0 2px 30px rgb(0 0 0 / 24%);
+}
+
+.opening-scene h1 em {
+  font-weight: 400;
+}
+
+.opening-copy {
+  max-width: 29rem;
+  margin: 2rem 0 0;
+  color: #e5ded2;
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.55;
+  text-shadow: 0 2px 18px rgb(0 0 0 / 50%);
+}
+
+.opening-scene .scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  padding: 0.6rem 0;
+  color: #e8d5a5;
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.opening-scene .scroll-cue:hover {
+  color: #fff3d2;
+}
+
+.opening-scene .scroll-cue:focus-visible {
+  outline: 2px solid #e6bd68;
+  outline-offset: 5px;
+}
+
+@media (max-width: 640px) {
+  .opening-scene {
+    padding-inline: 1.25rem;
+  }
+
+  .opening-kicker {
+    max-width: 19rem;
+    font-size: 0.55rem;
+    letter-spacing: 0.16em;
+  }
+
+  .opening-scene h1 {
+    font-size: clamp(3.25rem, 13vw, 5rem);
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+  }
+
+  .opening-copy {
+    max-width: 23rem;
+    margin-top: 1.5rem;
+    font-size: 1rem;
+  }
 }

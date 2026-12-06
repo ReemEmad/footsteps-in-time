@@ -1,23 +1,43 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { JourneyInit } from "./components/JourneyInit";
+import { JourneyScrollScope } from "./components/JourneyScrollScope";
+import { Button } from "@components/ui/button";
+import { ArrowDown } from "lucide-react";
+import { useJourneyStore } from "@store/useJourneyStore";
+
+export default function Page() {
+  const goToMilestone = useJourneyStore((s) => s.goToMilestone);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="text-5xl font-extrabold tracking-tight text-black dark:text-white sm:text-6xl">
-            Welcome to <span className="text-blue-600">Next.js!</span>
+    <>
+      <main className="narrative-flow">
+        <section className="opening-scene">
+          <p className="opening-kicker">
+            <span>✦</span> AN INTERACTIVE CHRONICLE · 570—630 CE
+          </p>
+          <h1>
+            Where history
+            <br />
+            <em>comes alive.</em>
           </h1>
-        </div>
+          <p className="opening-copy">
+            Follow the moments, places, and people that shaped the earliest
+            chapters of Islam.
+          </p>
+          <Button
+            variant="ghost"
+            className="scroll-cue"
+            onClick={() => goToMilestone(0)}
+            aria-label="Begin the journey"
+          >
+            <span>BEGIN THE JOURNEY</span>
+            <ArrowDown size={18} />
+          </Button>
+        </section>
       </main>
-    </div>
+      <JourneyInit />
+      <JourneyScrollScope />
+    </>
   );
 }
