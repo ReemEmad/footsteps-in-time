@@ -6,7 +6,7 @@
     "locationName": "Mount Thawr",
     "coordinates": [21.3789, 39.8579],
     "svgPosition": [360, 220],
-    "zoom": 13,
+    "backgroundImage": "/images/mecca-night.jpg",
     "narrative": "Under the veil of deep desert dusk, the Prophet ﷺ and Abu Bakr step out from the shelter of the cave, beginning the quiet trek toward the coastal sands.",
     "encounters": [
       {
@@ -27,7 +27,7 @@
     "locationName": "Tihamah Plains",
     "coordinates": [21.8412, 39.2215],
     "svgPosition": [560, 760],
-    "zoom": 11,
+    "backgroundImage": "/images/hijra-desert.jpg",
     "narrative": "Steering far west toward the Red Sea shoreline to evade the Quraish scouting parties scanning the main northern trade route.",
     "encounters": [
       {

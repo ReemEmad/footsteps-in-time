@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useJourneyStore } from "@store/useJourneyStore";
 
@@ -9,13 +9,32 @@ export function EncounterOverlay() {
   const activeEncounter = useJourneyStore((s) => s.activeEncounter);
   const closeEncounter = useJourneyStore((s) => s.closeEncounter);
 
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     if (!isEncounterOpen) return;
+
+    // The dialog's only focusable element is Close, so trapping Tab means
+    // keeping focus on it.
+    const trigger = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeEncounter();
+      if (e.key === "Tab") {
+        e.preventDefault();
+        closeButtonRef.current?.focus();
+      }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      trigger?.focus();
+    };
   }, [isEncounterOpen, closeEncounter]);
 
   return (
@@ -52,6 +71,7 @@ export function EncounterOverlay() {
             )}
             <p className="mt-4 text-slate-200">{activeEncounter.narrative}</p>
             <button
+              ref={closeButtonRef}
               type="button"
               onClick={closeEncounter}
               className="mt-6 rounded-full bg-amber-300 px-4 py-2 text-sm font-medium text-slate-900"

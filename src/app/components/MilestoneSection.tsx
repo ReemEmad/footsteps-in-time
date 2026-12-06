@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { useInView } from "framer-motion";
+import { Sparkles } from "lucide-react";
+import { Button } from "@components/ui/button";
 import { useJourneyStore } from "@store/useJourneyStore";
 import type { Milestone } from "@models/journey";
 
@@ -13,15 +15,14 @@ interface MilestoneSectionProps {
 export function MilestoneSection({ milestone, index }: MilestoneSectionProps) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { amount: 0.5 });
-  const setActiveMilestone = useJourneyStore((s) => s.setActiveMilestone);
   const setActiveMilestoneIndex = useJourneyStore((s) => s.setActiveMilestoneIndex);
+  const openEncounter = useJourneyStore((s) => s.openEncounter);
 
   useEffect(() => {
-    if (isInView) {
-      setActiveMilestone(milestone);
-      setActiveMilestoneIndex(index);
-    }
-  }, [isInView, milestone, index, setActiveMilestone, setActiveMilestoneIndex]);
+    if (isInView) setActiveMilestoneIndex(index);
+  }, [isInView, index, setActiveMilestoneIndex]);
+
+  const encounters = milestone.encounters ?? [];
 
   return (
     <div
@@ -43,6 +44,26 @@ export function MilestoneSection({ milestone, index }: MilestoneSectionProps) {
               {milestone.quote.source}
             </cite>
           </blockquote>
+        )}
+        {encounters.length > 0 && (
+          <div className="mt-6">
+            <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
+              Along the way
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {encounters.map((encounter) => (
+                <Button
+                  key={encounter.id}
+                  size="sm"
+                  onClick={() => openEncounter(encounter)}
+                  className="h-auto rounded-full border border-amber-300/40 bg-amber-300/10 px-3 py-1.5 text-amber-100 hover:bg-amber-300/20 hover:text-amber-50"
+                >
+                  <Sparkles />
+                  {encounter.title}
+                </Button>
+              ))}
+            </div>
+          </div>
         )}
       </div>
     </div>
