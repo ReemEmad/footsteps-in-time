@@ -3,6 +3,7 @@ export interface SideEncounter {
   title: string;
   subtitle?: string;
   coordinates: [number, number]; // [latitude, longitude]
+  svgPosition: [number, number]; // [x, y] in map viewBox units
   brief: string;
   narrative: string;
   historicalFigure?: string;
@@ -15,6 +16,8 @@ export interface Milestone {
   title: string;
   locationName: string;
   coordinates: [number, number];
+  svgPosition: [number, number]; // [x, y] in map viewBox units
+  svgCameraTarget?: [number, number]; // optional camera focus, defaults to svgPosition
   zoom: number; // Viewport zoom target for the map
   narrative: string;
   quote?: {
