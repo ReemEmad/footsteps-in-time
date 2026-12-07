@@ -1,23 +1,25 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { useInView } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@components/ui/button";
-import { useJourneyStore } from "@store/useJourneyStore";
 
-export function OpeningScene() {
-  const ref = useRef<HTMLElement>(null);
-  const isInView = useInView(ref, { amount: 0.5 });
-  const goToMilestone = useJourneyStore((s) => s.goToMilestone);
-  const setActiveMilestoneIndex = useJourneyStore((s) => s.setActiveMilestoneIndex);
+interface OpeningSceneProps {
+  active: boolean;
+  onBegin: () => void;
+}
 
-  useEffect(() => {
-    if (isInView) setActiveMilestoneIndex(0);
-  }, [isInView, setActiveMilestoneIndex]);
+export function OpeningScene({ active, onBegin }: OpeningSceneProps) {
+  const reduceMotion = useReducedMotion();
 
   return (
-    <section ref={ref} className="opening-scene">
+    <motion.section
+      className="opening-scene"
+      inert={!active}
+      initial={false}
+      animate={{ opacity: active ? 1 : 0, y: active ? 0 : -24 }}
+      transition={{ duration: reduceMotion ? 0 : 0.6 }}
+    >
       <p className="opening-kicker">
         <span>✦</span> AN INTERACTIVE CHRONICLE · 570—630 CE
       </p>
@@ -30,10 +32,10 @@ export function OpeningScene() {
         Follow the moments, places, and people that shaped the earliest chapters
         of Islam.
       </p>
-      <Button className="scroll-cue" onClick={() => goToMilestone(0)}>
+      <Button className="scroll-cue" onClick={onBegin}>
         <span>BEGIN THE JOURNEY</span>
         <ArrowDown />
       </Button>
-    </section>
+    </motion.section>
   );
 }

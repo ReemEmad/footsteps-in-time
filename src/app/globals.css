@@ -19,20 +19,24 @@
   }
 }
 
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Georgia, "Times New Roman", serif;
 }
 
-.narrative-flow {
-  position: relative;
-  z-index: 1;
-}
-
 .opening-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
   display: flex;
-  min-height: 100svh;
   flex-direction: column;
   align-items: center;
   justify-content: center;
