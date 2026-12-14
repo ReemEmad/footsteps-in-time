@@ -4,7 +4,7 @@ import { MotionConfig, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@components/ui/button";
 import { useStepInput } from "@lib/useStepInput";
-import type { Milestone } from "@models/journey";
+import type { Journey } from "@models/journey";
 import { JourneyBackdrop } from "./JourneyBackdrop";
 import { JourneyRoute } from "./JourneyRoute";
 import { OpeningScene } from "./OpeningScene";
@@ -14,7 +14,9 @@ import { EncounterOverlay } from "./EncounterOverlay";
 const controlButton =
   "h-10 w-10 rounded-full border border-amber-300/40 bg-slate-950/60 px-0 text-amber-100 hover:bg-amber-300/15";
 
-export function JourneyStage({ milestones }: { milestones: Milestone[] }) {
+export function JourneyStage({ journey }: { journey: Journey }) {
+  const { milestones } = journey;
+  const routeSeed = `${journey.id}:${journey.routeSeed ?? 0}`;
   const reduceMotion = useReducedMotion();
   const lastStep = milestones.length;
   const { step, goTo, stepBy, onPanEnd } = useStepInput(lastStep);
@@ -35,7 +37,12 @@ export function JourneyStage({ milestones }: { milestones: Milestone[] }) {
         onPanEnd={onPanEnd}
       >
         <JourneyBackdrop step={step} milestones={milestones} />
-        <JourneyRoute step={step} milestones={milestones} onSelect={goTo} />
+        <JourneyRoute
+          seed={routeSeed}
+          step={step}
+          milestones={milestones}
+          onSelect={goTo}
+        />
         <OpeningScene active={!started} onBegin={() => goTo(1)} />
 
         <motion.header

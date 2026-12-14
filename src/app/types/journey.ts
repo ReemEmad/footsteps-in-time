@@ -2,7 +2,6 @@ export interface SideEncounter {
   id: string;
   title: string;
   subtitle?: string;
-  coordinates: [number, number]; // [latitude, longitude]
   brief: string;
   narrative: string;
   historicalFigure?: string;
@@ -11,10 +10,8 @@ export interface SideEncounter {
 
 export interface Milestone {
   id: string;
-  order: number;
   title: string;
   locationName: string;
-  coordinates: [number, number];
   backgroundImage: string;
   narrative: string;
   quote?: {
@@ -23,4 +20,11 @@ export interface Milestone {
     source: string;
   };
   encounters?: SideEncounter[]; // Discoverable points near this waypoint
+}
+
+export interface Journey {
+  id: string;
+  title: string;
+  routeSeed?: number; // Change to re-roll the shape of this journey's route
+  milestones: Milestone[];
 }

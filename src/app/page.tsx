@@ -1,7 +1,7 @@
 import { JourneyStage } from "./components/JourneyStage";
-import milestones from "@data/milestones.json";
-import type { Milestone } from "@models/journey";
+import hijrah from "@data/hijrah.json";
+import type { Journey } from "@models/journey";
 
 export default function Page() {
-  return <JourneyStage milestones={milestones as Milestone[]} />;
+  return <JourneyStage journey={hijrah as Journey} />;
 }

@@ -6,19 +6,19 @@ A vertical-scrollytelling retelling of Islamic historical journeys — starting 
 
 - **Aesthetic**: Night Desert & Amber Lantern Glow — deep indigo and charcoal tones, warm cream typography, and an amber lantern trail marking the route across a full-screen parchment-style map.
 - **Interaction**: the map viewport, active waypoint, and timeline scrubber all stay in sync as the reader scrolls through the narrative, backed by a single source of truth.
-- **Content**: each milestone carries its own narrative, location, and optional side encounters (figures, miracles, moments) tied to real coordinates along the route.
+- **Content**: each milestone carries its own narrative, location, and optional side encounters (figures, miracles, moments).
 
 ## Stack
 
 - [Next.js](https://nextjs.org) (App Router)
 - [Zustand](https://zustand-demo.pmnd.rs) for the journey/scroll state (`src/app/store/useJourneyStore.tsx`)
-- Journey content as data, not hardcoded markup (`src/app/data/milestones.json`, typed in `src/app/types/journey.ts`)
+- Journey content as data, not hardcoded markup (`src/app/data/hijrah.json`, typed in `src/app/types/journey.ts`)
 
 ## Project structure
 
 ```
 src/app/
-├── data/milestones.json      # Journey content: milestones + side encounters
+├── data/hijrah.json          # Journey content: milestones + side encounters
 ├── types/journey.ts          # Milestone / SideEncounter types
 ├── store/useJourneyStore.tsx # Zustand store: active milestone, map focus, encounter overlay
 ├── domain/page.tsx           # The journey experience (in progress)

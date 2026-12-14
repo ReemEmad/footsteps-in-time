@@ -21,7 +21,7 @@ const PARCHMENT = "#e8e0d1";
 // Phones render the same route at a smaller scale, so marks are drawn larger.
 const SIZES = {
   wide: {
-    ribbon: 30,
+    ribbon: 18,
     travelled: 7,
     dashed: 2.5,
     dash: "8 44",
@@ -32,7 +32,7 @@ const SIZES = {
     hit: 36,
   },
   tall: {
-    ribbon: 50,
+    ribbon: 30,
     travelled: 12,
     dashed: 4.5,
     dash: "14 70",
@@ -45,19 +45,23 @@ const SIZES = {
 } as const;
 
 interface JourneyRouteProps {
+  seed: string;
   step: number;
   milestones: Milestone[];
   onSelect: (step: number) => void;
 }
 
 export function JourneyRoute({
+  seed,
   step,
   milestones,
   onSelect,
 }: JourneyRouteProps) {
   const reduceMotion = useReducedMotion();
   const count = milestones.length;
-  const target = count > 1 ? Math.max(0, step - 1) / (count - 1) : 0;
+  // Progress counts in milestones (0 is the first), not in path length, because
+  // the wide and tall routes place each milestone at a different distance.
+  const target = Math.max(0, step - 1);
   const progress = useMotionValue(target);
 
   useEffect(() => {
@@ -80,6 +84,7 @@ export function JourneyRoute({
     >
       <RouteLayer
         layout="wide"
+        seed={seed}
         className="portrait:hidden"
         step={step}
         milestones={milestones}
@@ -88,6 +93,7 @@ export function JourneyRoute({
       />
       <RouteLayer
         layout="tall"
+        seed={seed}
         className="hidden portrait:block"
         step={step}
         milestones={milestones}
@@ -99,6 +105,7 @@ export function JourneyRoute({
 }
 
 function RouteLayer({
+  seed,
   layout,
   className,
   step,
@@ -106,6 +113,7 @@ function RouteLayer({
   progress,
   onSelect,
 }: {
+  seed: string;
   layout: RouteLayout;
   className: string;
   step: number;
@@ -116,14 +124,17 @@ function RouteLayer({
   const reduceMotion = useReducedMotion();
   const count = milestones.length;
   const size = SIZES[layout];
-  const route = buildRoute({ count, layout });
+  const route = buildRoute({ seed, count, layout });
   const contours = [
-    buildRoute({ count, layout, amplitude: 0.7, shift: 70 }),
-    buildRoute({ count, layout, amplitude: 1.25, shift: -60, flip: true }),
-  ];
+    { seed: `${seed}:contour-a`, amplitude: 0.7, shift: 70 },
+    { seed: `${seed}:contour-b`, amplitude: 1.25, shift: -60 },
+  ].map((options) =>
+    buildRoute({ ...options, count, layout, hairpins: false }),
+  );
 
-  const markerX = useTransform(progress, (f) => route.pointAt(f)[0]);
-  const markerY = useTransform(progress, (f) => route.pointAt(f)[1]);
+  const travelled = useTransform(progress, (p) => route.fractionAt(p));
+  const markerX = useTransform(travelled, (f) => route.pointAt(f)[0]);
+  const markerY = useTransform(travelled, (f) => route.pointAt(f)[1]);
 
   return (
     <svg
@@ -176,7 +187,7 @@ function RouteLayer({
         strokeWidth={size.travelled}
         strokeLinecap="round"
         style={{
-          pathLength: progress,
+          pathLength: travelled,
           filter: `drop-shadow(0 0 8px ${GLOW}b3)`,
         }}
       />
@@ -186,7 +197,7 @@ function RouteLayer({
           key={milestones[i].id}
           x={x}
           y={y}
-          fraction={count > 1 ? i / (count - 1) : 0}
+          index={i}
           progress={progress}
           label={`Milestone ${i + 1}: ${milestones[i].title}`}
           size={size}
@@ -210,7 +221,7 @@ function RouteLayer({
 function Waypoint({
   x,
   y,
-  fraction,
+  index,
   progress,
   label,
   size,
@@ -218,14 +229,14 @@ function Waypoint({
 }: {
   x: number;
   y: number;
-  fraction: number;
+  index: number;
   progress: MotionValue<number>;
   label: string;
   size: (typeof SIZES)[RouteLayout];
   onSelect: () => void;
 }) {
   // Each diamond lights as the gold line reaches it, not the moment the step changes.
-  const lit = useTransform(progress, [fraction - 0.04, fraction], [0, 1]);
+  const lit = useTransform(progress, [index - 0.2, index], [0, 1]);
   const d = size.diamond;
 
   return (
