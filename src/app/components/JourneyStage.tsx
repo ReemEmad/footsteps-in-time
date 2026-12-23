@@ -8,7 +8,8 @@ import type { Journey } from "@models/journey";
 import { JourneyBackdrop } from "./JourneyBackdrop";
 import { JourneyRoute } from "./JourneyRoute";
 import { OpeningScene } from "./OpeningScene";
-import { MilestoneCard } from "./MilestoneCard";
+import { MilestoneText } from "./MilestoneText";
+import { StoryNav } from "./StoryNav";
 import { EncounterOverlay } from "./EncounterOverlay";
 
 const controlButton =
@@ -28,7 +29,7 @@ export function JourneyStage({ journey }: { journey: Journey }) {
 
   const announcement = current
     ? `Milestone ${step} of ${lastStep}: ${current.title}, ${current.locationName}`
-    : "Opening. Scroll, swipe or use the arrow keys to begin.";
+    : "Opening. Scroll, swipe or use the up and down arrow keys to begin.";
 
   return (
     <MotionConfig reducedMotion="user">
@@ -43,38 +44,42 @@ export function JourneyStage({ journey }: { journey: Journey }) {
           milestones={milestones}
           onSelect={goTo}
         />
-        <OpeningScene active={!started} onBegin={() => goTo(1)} />
+        <OpeningScene
+          summary={journey.summary}
+          active={!started}
+          onBegin={() => goTo(1)}
+        />
 
-        <motion.header
-          className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-6 pt-5 font-sans text-sm text-[#e8e0d1]/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.6)] md:px-16 md:pt-7"
-          initial={false}
-          animate={{ opacity: started ? 1 : 0 }}
-          transition={fade}
-        >
-          <span>Footsteps in Time</span>
-          <span>
+        <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-6 pt-5 font-sans text-sm text-[#e8e0d1]/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.6)] md:px-16 md:pt-7">
+          <StoryNav storyTitle={journey.title} />
+          <motion.span
+            initial={false}
+            animate={{ opacity: started ? 1 : 0 }}
+            transition={fade}
+          >
             {step} of {lastStep}
-          </span>
-        </motion.header>
+          </motion.span>
+        </header>
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 grid items-end px-6 pb-24 md:px-16 md:pb-16">
+        <div className="pointer-events-none absolute inset-0 z-20">
           {milestones.map((milestone, i) => (
-            <MilestoneCard
+            <MilestoneText
               key={milestone.id}
               milestone={milestone}
+              side={i % 2 === 0 ? "left" : "right"}
               position={i + 1 - step}
             />
           ))}
         </div>
 
         <motion.div
-          className="absolute inset-x-6 bottom-5 z-20 flex items-center justify-between gap-4 font-sans text-sm text-[#e8e0d1]/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.6)] md:inset-x-16 md:bottom-12 md:justify-end"
+          className="absolute inset-x-6 bottom-5 z-20 flex items-center justify-end gap-4 font-sans text-sm text-[#e8e0d1]/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.6)] md:inset-x-16 md:bottom-12"
           inert={!started}
           initial={false}
           animate={{ opacity: started ? 1 : 0 }}
           transition={fade}
         >
-          <span className="truncate">
+          <span className="hidden truncate landscape:inline">
             {next ? `Next: ${next.title}` : "End of the route"}
           </span>
           <div className="flex shrink-0 gap-2">

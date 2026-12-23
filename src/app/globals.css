@@ -128,3 +128,31 @@ body {
     font-size: 1rem;
   }
 }
+
+/* The up/down keycaps glow like the route's gold line, breathing slowly to
+   draw the eye to the keys. */
+.nav-keycap {
+  box-shadow:
+    0 0 10px rgb(243 213 138 / 55%),
+    inset 0 0 8px rgb(243 213 138 / 25%);
+  text-shadow: 0 0 8px rgb(243 213 138 / 80%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-keycap {
+    animation: keycap-glow 2.8s ease-in-out infinite;
+  }
+}
+
+/* Hidden milestones are inert; their keycaps need not animate. */
+article[inert] .nav-keycap {
+  animation: none;
+}
+
+@keyframes keycap-glow {
+  50% {
+    box-shadow:
+      0 0 20px rgb(243 213 138 / 85%),
+      inset 0 0 12px rgb(243 213 138 / 40%);
+  }
+}

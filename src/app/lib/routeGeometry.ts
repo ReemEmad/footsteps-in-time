@@ -1,4 +1,6 @@
-export type RouteLayout = "wide" | "tall";
+// Both layouts run top to bottom. "full" spans the screen beside the text;
+// "compact" sits in the upper part of a portrait screen, above the text.
+export type RouteLayout = "full" | "compact";
 type Point = [number, number];
 
 export interface Route {
@@ -27,13 +29,13 @@ interface LayoutSpec {
   main1: number;
   cross0: number;
   cross1: number;
-  horizontal: boolean;
 }
 
-// The route sits in the top ~55% of the canvas so the card below never covers a waypoint.
+// "main" runs down the screen and "cross" across it. In "compact" the route
+// stays in the top ~55% so the text below never covers a waypoint.
 const LAYOUTS: Record<RouteLayout, LayoutSpec> = {
-  wide: { width: 1600, height: 900, main0: 140, main1: 1460, cross0: 170, cross1: 460, horizontal: true },
-  tall: { width: 900, height: 1600, main0: 150, main1: 880, cross0: 170, cross1: 730, horizontal: false },
+  full: { width: 900, height: 1600, main0: 150, main1: 1420, cross0: 200, cross1: 700 },
+  compact: { width: 900, height: 1600, main0: 150, main1: 880, cross0: 170, cross1: 730 },
 };
 
 const SAMPLES_PER_SEGMENT = 24;
@@ -165,10 +167,10 @@ export function buildRoute({
   const center = (spec.cross0 + spec.cross1) / 2;
   const toPoint = ([main, cross]: Point): Point => {
     const moved = center + shift + (cross - center) * amplitude;
-    return spec.horizontal ? [main, moved] : [moved, main];
+    return [moved, main];
   };
   // Handles are held inside the same box as the points, which keeps the whole
-  // curve inside it and so clear of the card.
+  // curve inside it and so clear of the text.
   const [min, max] = [
     toPoint([spec.main0, spec.cross0]),
     toPoint([spec.main1, spec.cross1]),
