@@ -5,11 +5,12 @@ import { ArrowDown } from "lucide-react";
 import { Button } from "@components/ui/button";
 
 interface OpeningSceneProps {
+  summary?: string;
   active: boolean;
   onBegin: () => void;
 }
 
-export function OpeningScene({ active, onBegin }: OpeningSceneProps) {
+export function OpeningScene({ summary, active, onBegin }: OpeningSceneProps) {
   const reduceMotion = useReducedMotion();
 
   return (
@@ -21,17 +22,14 @@ export function OpeningScene({ active, onBegin }: OpeningSceneProps) {
       transition={{ duration: reduceMotion ? 0 : 0.6 }}
     >
       <p className="opening-kicker">
-        <span>✦</span> AN INTERACTIVE CHRONICLE · 570—630 CE
+        <span>✦</span> AN INTERACTIVE CHRONICLE
       </p>
       <h1>
         Where history
         <br />
         <em>comes alive.</em>
       </h1>
-      <p className="opening-copy">
-        Follow the moments, places, and people that shaped the earliest chapters
-        of Islam.
-      </p>
+      {summary && <p className="opening-copy">{summary}</p>}
       <Button className="scroll-cue" onClick={onBegin}>
         <span>BEGIN THE JOURNEY</span>
         <ArrowDown />

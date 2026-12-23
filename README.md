@@ -1,6 +1,6 @@
 # Footsteps in Time
 
-A vertical-scrollytelling retelling of Islamic historical journeys — starting with the Hijrah — built as an immersive, map-anchored narrative. As the reader scrolls, a pinned map background follows the route milestone by milestone, with story cards, a glowing path of waypoints, and a synchronized timeline scrubber tracking progress through the chapter.
+A vertical-scrollytelling retelling of Islamic historical journeys — starting with Abraham's life — built as an immersive, map-anchored narrative. As the reader scrolls, a pinned map background follows the route milestone by milestone, with story cards, and a glowing path of waypoints.
 
 ## Concept
 
@@ -12,13 +12,13 @@ A vertical-scrollytelling retelling of Islamic historical journeys — starting 
 
 - [Next.js](https://nextjs.org) (App Router)
 - [Zustand](https://zustand-demo.pmnd.rs) for the journey/scroll state (`src/app/store/useJourneyStore.tsx`)
-- Journey content as data, not hardcoded markup (`src/app/data/hijrah.json`, typed in `src/app/types/journey.ts`)
+- Journey content as data, not hardcoded markup (`src/app/data/Abraham.json`, typed in `src/app/types/journey.ts`)
 
 ## Project structure
 
 ```
 src/app/
-├── data/hijrah.json          # Journey content: milestones + side encounters
+├── data/Abraham.json          # Journey content: milestones + side encounters
 ├── types/journey.ts          # Milestone / SideEncounter types
 ├── store/useJourneyStore.tsx # Zustand store: active milestone, map focus, encounter overlay
 ├── domain/page.tsx           # The journey experience (in progress)

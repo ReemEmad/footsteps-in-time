@@ -1,0 +1,87 @@
+{
+  "id": "abraham",
+  "title": "The Life of Abraham",
+  "summary": "Follow Abraham from a youth who questions the idols to the father of nations.",
+  "routeSeed": 0,
+  "milestones": [
+    {
+      "id": "seeing-through-the-idols",
+      "title": "Seeing Through the Idols",
+      "locationName": "Act I · The Questioning Youth",
+      "backgroundImage": "/images/hijra-desert.jpg",
+      "narrative": "A young Abraham lives in a world where everyone, his own family included, worships idols, the sun, the rain, the sea. He alone steps back and asks: how can a statue made by human hands be a god? A god cannot be crafted by its own worshippers. His questioning mind sees the one true God's work in nature, something no idol can match."
+    },
+    {
+      "id": "challenging-his-father",
+      "title": "Challenging His Father",
+      "brief": "Father's rejection",
+      "locationName": "Act I · The Questioning Youth",
+      "backgroundImage": "/images/arabia-gold.jpg",
+      "narrative": "Abraham confronts his father about the false idols and asks him why he worships these powerless statues. His father rejects the challenge to tradition and threatens Abraham with stoning and expulsion. Now Abraham must choose: conform, or stand alone for his belief."
+    },
+    {
+      "id": "signs-in-the-sky",
+      "title": "Signs in the Sky",
+      "brief": "Guiding questions",
+      "locationName": "Act I · The Questioning Youth",
+      "backgroundImage": "/images/mecca-night.jpg",
+      "narrative": "Abraham looks to the heavens for signs of the one true God. He sees a star and wonders: could this be the Lord? But it sets, and he realizes that anything that disappears cannot be God. The moon and then the sun each seem a power upon rising, yet each sets in its turn. Anything so impermanent, bound to cycles, cannot be the true creator."
+    },
+    {
+      "id": "smashing-the-idols",
+      "title": "Smashing the Idols",
+      "brief": "Leaving one behind",
+      "locationName": "Act I · The Questioning Youth",
+      "backgroundImage": "/images/medina-dawn.jpg",
+      "narrative": "Abraham acts on his convictions. He takes an axe to the idols in his town's temple and smashes all but the largest, then puts the axe in that chief idol's hand and leaves, knowing the furious crowd will soon discover the scene. They find him and drag him back to the temple, demanding he face what he did."
+    },
+    {
+      "id": "the-furnace",
+      "title": "The Furnace",
+      "brief": "Tested by fire",
+      "locationName": "Act I · The Questioning Youth",
+      "backgroundImage": "/images/arabia-gold.jpg",
+      "narrative": "The idol-worshippers try to put an end to Abraham's heresy. Enraged by his blasphemy, they throw him into a blazing furnace, but Abraham emerges unscathed: God has delivered him from the flames. He has passed the test of faith by standing alone, enduring persecution, and witnessing God's power over the elements themselves."
+    },
+    {
+      "id": "father-of-nations",
+      "title": "Father of Nations",
+      "brief": "God's promise",
+      "locationName": "Act II · The Patriarch Tested",
+      "backgroundImage": "/images/hijra-desert.jpg",
+      "narrative": "Many years have passed and Abraham is now an old man. God speaks to him and makes a promise: he will be the father of nations and great prophets. There is only one condition: his descendants must worship none but the one God, and the covenant does not apply to wrongdoers. It is a test and a responsibility, for only by keeping the faith will his line carry this honor."
+    },
+    {
+      "id": "building-the-kaaba",
+      "title": "Building the Kaaba",
+      "brief": "The sacred house",
+      "locationName": "Act II · The Patriarch Tested",
+      "backgroundImage": "/images/mecca-night.jpg",
+      "narrative": "Abraham and his son Ishmael lay the foundations of the Kaaba. As they build, Abraham prays: make this a land of security and worship, and provide for the believers here so they may be grateful. He asks God to make him and his descendants steadfast in prayer, and to accept this act of devotion. The House becomes the heart of worship, the direction in which all believers will turn."
+    },
+    {
+      "id": "the-ultimate-sacrifice",
+      "title": "The Ultimate Sacrifice",
+      "brief": "The dream's command",
+      "locationName": "Act II · The Patriarch Tested",
+      "backgroundImage": "/images/medina-dawn.jpg",
+      "narrative": "Abraham faces the greatest test of all. In a dream, God commands him to sacrifice his son, and upon awakening he must choose whether to obey this voice or his paternal instinct. He tells his son of the vision, and his son, in devotion and trust, tells him to fulfill God's will. They submit as one. At the moment of the sacrifice, God sends a reprieve: a ram appears as a substitute offering, a lesson in obedience, submission, and faith in God even amid the most unthinkable trial."
+    },
+    {
+      "id": "prayers-granted",
+      "title": "Prayers Granted",
+      "brief": "Line of prophets",
+      "locationName": "Act III · The Eternal Legacy",
+      "backgroundImage": "/images/arabia-gold.jpg",
+      "narrative": "At the end of his life, Abraham's prayers are answered beyond his own time. From Ishmael's line arises the prophet Muhammad, born in the very city where Abraham built the House, fulfilling Abraham's prayer for a messenger to complete the faith of his descendants. The legacy endures, and with every prayer and every pillar observed, Abraham's example is remembered and renewed."
+    },
+    {
+      "id": "the-unseen-ripples",
+      "title": "The Unseen Ripples",
+      "brief": "Our father",
+      "locationName": "Act III · The Eternal Legacy",
+      "backgroundImage": "/images/hijra-desert.jpg",
+      "narrative": "We return to the opening question: why does the Quran call Abraham \"our father\"? His life, in microcosm, is the path every believer must walk: embracing the one God, upholding the truth against the crowd, submitting unreservedly, and building a life of devotion. The ripples of his faith and sacrifices reach forward through generations uncounted. In walking his path, we become his children, and he, our father."
+    }
+  ]
+}

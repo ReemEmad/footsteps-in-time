@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Footsteps in Time",
   description:
-    "An interactive chronicle following the moments, places, and people that shaped the earliest chapters of Islam.",
+    "An interactive chronicle following the moments, places, and people behind the stories of the prophets.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
